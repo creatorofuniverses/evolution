@@ -94,13 +94,16 @@ async def test_group_member_forked_after_last_poll_is_killed(tmp_path):
     member = '''import os,time
 while not os.path.exists('fork'): time.sleep(.01)
 if os.fork(): os._exit(0)
-open('grandchild.pid','w').write(str(os.getpid()))
+open('grandchild.tmp','w').write(str(os.getpid()))
+os.replace('grandchild.tmp','grandchild.pid')
 while True: time.sleep(.05)
 '''
     program = f'''import os,subprocess,sys,time
 p=subprocess.Popen([sys.executable,'-I','-c',{member!r}],env={{}})
-open('leader.pid','w').write(str(os.getpid()))
-open('member.pid','w').write(str(p.pid))
+open('leader.tmp','w').write(str(os.getpid()))
+os.replace('leader.tmp','leader.pid')
+open('member.tmp','w').write(str(p.pid))
+os.replace('member.tmp','member.pid')
 while not os.path.exists('exit'): time.sleep(.01)
 '''
     handle = HelperHandle.launch(sys.executable, directory, sid, generation, ownership="group_tree_marker")

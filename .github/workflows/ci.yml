@@ -128,7 +128,10 @@ jobs:
           "$chrome" --version
           printf 'LAB_PANEL_CHROMIUM="%s"\n' "$chrome" >> "$GITHUB_ENV"
       - name: Build, install and verify the full offline Lab suite
-        run: just python="$LAB_PYTHON" test
+        env:
+          # macOS's default temporary directory leaves too little room for fixture sockets.
+          TMPDIR: /tmp
+        run: just python="$LAB_PYTHON" test -x
       - name: Check Lab distribution metadata, public selection and Python syntax
         run: |
           uv build --sdist --out-dir "$RUNNER_TEMP/lab-dist"
