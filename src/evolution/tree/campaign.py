@@ -5406,7 +5406,12 @@ class _Campaign:
         from evolution.tree.baseline_diagnostics import prepare_import_diagnostics
         from evolution.tree.execution.interaction import CandidateView
 
-        self.diagnostic_staging = tempfile.TemporaryDirectory(prefix="evo-diagnostics-")
+        # The operating system may expose TMPDIR through a symlink (macOS /tmp).
+        # Resolve our scratch parent before creating the no-follow staging tree.
+        scratch = Path(tempfile.gettempdir()).resolve(strict=True)
+        self.diagnostic_staging = tempfile.TemporaryDirectory(
+            prefix="evo-diagnostics-", dir=scratch
+        )
         candidate = CandidateView(
             self.seed_root,
             target.to_payload()["candidate_digest"],

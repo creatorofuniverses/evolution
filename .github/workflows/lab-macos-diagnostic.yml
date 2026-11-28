@@ -46,4 +46,5 @@ jobs:
           export LAB_DIAGNOSTIC_ROOT="$work/t"
           .lab/venv/bin/python tests/trace_hosted_baseline.py -xq -p no:cacheprovider \
             -o pythonpath= --basetemp "$work/t" \
-            tests/test_baseline_import_main_path.py
+            tests/test_baseline_import_main_path.py \
+            tests/test_owner_target.py::test_distinct_target_environment_without_lab_uses_producing_helper
