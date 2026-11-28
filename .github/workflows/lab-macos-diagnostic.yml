@@ -33,7 +33,7 @@ jobs:
           python -m pip install uv==0.10.11 rust-just==1.59.0
           just python="$LAB_PYTHON" setup
           just python="$LAB_PYTHON" _test-deps
-      - name: Trace baseline import in the failing tests
+      - name: Exercise reflector and local HTTP fixtures
         run: |
           sw_vers
           .lab/venv/bin/python -c 'import platform, psutil; print(platform.python_version(), psutil.__version__)'
@@ -44,10 +44,9 @@ jobs:
           work=$(mktemp -d /tmp/lab-t.XXXXXX)
           trap 'chmod -R u+w "$work" 2>/dev/null || true; rm -rf "$work"' EXIT
           export LAB_DIAGNOSTIC_ROOT="$work/t"
-          .lab/venv/bin/python tests/trace_hosted_baseline.py -xq -p no:cacheprovider \
+          .lab/venv/bin/python tests/trace_hosted_baseline.py -q -p no:cacheprovider \
             -o pythonpath= --basetemp "$work/t" \
-            tests/test_baseline_import_main_path.py \
-            tests/test_owner_target.py::test_distinct_target_environment_without_lab_uses_producing_helper \
+              tests/test_owner_target.py::test_distinct_target_environment_without_lab_uses_producing_helper \
             tests/test_owner_reflector_probe.py::test_probe_launch_and_finalization_use_real_helper_and_target_environment \
             tests/test_owner_reflector_probe.py::test_operator_probe_gets_one_health_and_is_never_stopped \
             tests/test_owner_reflector_probe.py::test_resume_refuses_missing_operator_probe_without_worker_or_new_reservations \
