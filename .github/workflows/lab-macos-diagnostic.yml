@@ -1,0 +1,43 @@
+name: Lab macOS diagnostic
+
+on:
+  push:
+    branches: [diagnostic/lab-macos-fc376b5]
+
+permissions:
+  contents: read
+
+jobs:
+  target-start:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: lab
+    env:
+      TMPDIR: /tmp
+      EVOLUTION_TEST_ALLOW_DISK: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the snapshot
+        run: |
+          python -m pip install uv==0.10.11 rust-just==1.59.0
+          just python=3.12 setup
+          just python=3.12 _test-deps
+      - name: Trace startup in the failing test
+        run: |
+          sw_vers
+          .lab/venv/bin/python -c 'import platform, psutil; print(platform.python_version(), psutil.__version__)'
+          LAB_TEST_CORE_WHEEL=$(just python=3.12 --evaluate core_wheel)
+          EVOLUTION_LAB_WHEEL=$(just python=3.12 --evaluate lab_wheel)
+          export EVOLUTION_CORE_WHEEL="$LAB_TEST_CORE_WHEEL"
+          export LAB_TEST_CORE_WHEEL EVOLUTION_LAB_WHEEL
+          work=$(mktemp -d /tmp/lab-t.XXXXXX)
+          trap 'chmod -R u+w "$work" 2>/dev/null || true; rm -rf "$work"' EXIT
+          .lab/venv/bin/python tests/trace_hosted_target.py -xq -p no:cacheprovider \
+            -o pythonpath= --basetemp "$work/t" \
+            tests/test_baseline_import_main_path.py::test_lab_evaluation_and_campaign_bind_the_same_inputs_16
