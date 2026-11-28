@@ -131,7 +131,7 @@ jobs:
         env:
           # macOS's default temporary directory leaves too little room for fixture sockets.
           TMPDIR: /tmp
-        run: just python="$LAB_PYTHON" test -x
+        run: just python="$LAB_PYTHON" test
       - name: Check Lab distribution metadata, public selection and Python syntax
         run: |
           uv build --sdist --out-dir "$RUNNER_TEMP/lab-dist"
