@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import subprocess
 
 import pytest
 import uvicorn
@@ -277,7 +278,12 @@ async def _render(tmp_path, snapshot, route, *, upstream=None, budget_ms=5000, o
     task = await _start(server)
     try:
         url = f"http://{HOST}:{port}/?token={token}#{route}"
-        dom = await asyncio.to_thread(dump_dom, BROWSER, url, budget_ms=budget_ms, workdir=tmp_path)
+        try:
+            dom = await asyncio.to_thread(dump_dom, BROWSER, url, budget_ms=budget_ms, workdir=tmp_path)
+        except subprocess.TimeoutExpired as error:
+            stderr = error.stderr.decode(errors="replace") if isinstance(error.stderr, bytes) else (error.stderr or "")
+            pytest.fail(f"Chrome timed out; received {len(app.entries)} requests:\n{app.text()}\n"
+                        f"Browser stderr tail:\n{stderr[-1500:]}", pytrace=False)
         return with_requests(dom, app)
     finally:
         await _stop(server, task)

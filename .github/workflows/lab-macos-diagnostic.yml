@@ -1,4 +1,4 @@
-name: Lab macOS diagnostic
+name: Lab macOS browser diagnostic
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.11', '3.12']
+        python: ['3.11']
     timeout-minutes: 15
     defaults:
       run:
@@ -32,19 +32,19 @@ jobs:
           python -m pip install uv==0.10.11 rust-just==1.59.0 twine==7.0.0
           just python="$LAB_PYTHON" setup
           just python="$LAB_PYTHON" _test-deps
-      - name: Match the index of the public snapshot
-        working-directory: .
-        run: git update-index --force-remove -- .github/workflows/lab-macos-diagnostic.yml
-      - name: Check Lab distributions and public references
+      - name: Record headless Chrome version
         run: |
-          uv build --sdist --out-dir "$RUNNER_TEMP/lab-dist"
-          python -m twine check .lab/wheels/evolution_lab-*.whl "$RUNNER_TEMP"/lab-dist/*.tar.gz
-          python ../scripts/check_public_lab_snapshot.py .lab/wheels/evolution_lab-*.whl "$RUNNER_TEMP"/lab-dist/*.tar.gz
-          cd ..
-          lab/.lab/venv/bin/python -m pytest -q tests/test_docs_contract.py tests/test_qwen_plugin.py
-      - name: Run Lab's offline demos
+          chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          "$chrome" --version
+          printf 'LAB_PANEL_CHROMIUM="%s"\n' "$chrome" >> "$GITHUB_ENV"
+      - name: Reproduce the native browser smoke panel
+        env:
+          TMPDIR: /tmp
         run: |
-          just python="$LAB_PYTHON" lab guides list
-          just python="$LAB_PYTHON" lab scenarios list
-          just python="$LAB_PYTHON" demo
-          just python="$LAB_PYTHON" demo-campaign
+          work=$(mktemp -d /tmp/lab-p.XXXXXX)
+          trap 'chmod -R u+w "$work" 2>/dev/null || true; rm -rf "$work"' EXIT
+          .lab/venv/bin/python -m pytest -vv -p no:cacheprovider -o pythonpath= --basetemp "$work/t" --durations=15 tests/test_panel_browser.py tests/test_panel_smoke.py
+          for attempt in 1 2 3 4 5 6 7 8; do
+            echo "Outage banner attempt $attempt"
+            .lab/venv/bin/python -m pytest -q -p no:cacheprovider -o pythonpath= --basetemp "$work/t" tests/test_panel_smoke.py::test_service_down_shows_the_banner || exit "$?"
+          done
