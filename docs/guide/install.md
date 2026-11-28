@@ -33,7 +33,7 @@ The service socket path may contain at most 103 bytes on macOS (107 on Linux). `
 Neither package is on PyPI yet. This checkout uses the **version pair**:
 
 ```text
-evolution-lab 0.0.3.dev81  +  evo-skills 2.0.0b22 (exact)
+evolution-lab 0.0.3.dev82  +  evo-skills 2.0.0b23 (exact)
 ```
 
 See [Releases](../../lab/docs/RELEASES.md) for the version pair. Use the producing checkout and wheels for old runs. Use a fresh state directory for each pair:
@@ -89,7 +89,7 @@ with a self-built Core differ from those made with the release wheel.
 `just demo` keeps its workspace in `.lab/demo/evaluation/` and
 `just demo-campaign` runs the campaign example; [The demo](demo.md) explains
 both. Other recipes: `just serve` starts the [local service](cli.md) on
-`~/lab-state/<pair>` (for this pair `~/lab-state/dev81-b22`) with the
+`~/lab-state/<pair>` (for this pair `~/lab-state/dev82-b23`) with the
 `--execution-wheel` arguments filled in; `just panel --open` starts the
 [panel](panel.md) for it; `just lab <command>` runs any `lab` command from
 `.lab/venv`; `just versions` shows the pinned pair, what is installed and the
@@ -130,9 +130,9 @@ Use the same checkout for Lab. Continue from `work/`, beside the `wheels/` direc
 ```sh
 cd evolution/lab
 git rev-parse HEAD                   # record this source revision with the wheel
-uv build --wheel -o ../../wheels       # → evolution_lab-0.0.3.dev81-py3-none-any.whl
+uv build --wheel -o ../../wheels       # → evolution_lab-0.0.3.dev82-py3-none-any.whl
 cd ../..
-sha256sum wheels/evolution_lab-0.0.3.dev81-py3-none-any.whl
+sha256sum wheels/evolution_lab-0.0.3.dev82-py3-none-any.whl
 ```
 
 A wheel rebuilt from the same commit can have a different archive hash. Keep
@@ -149,8 +149,8 @@ them. Building and hashing a wheel does not test it: Steps 4 and 5 do.
 ```sh
 uv venv -p 3.12 lab-venv
 uv pip install --compile-bytecode -p lab-venv/bin/python \
-  "evo-skills[tree] @ file://$PWD/wheels/evo_skills-2.0.0b22-py3-none-any.whl" \
-  "$PWD/wheels/evolution_lab-0.0.3.dev81-py3-none-any.whl[service,mcp]"
+  "evo-skills[tree] @ file://$PWD/wheels/evo_skills-2.0.0b23-py3-none-any.whl" \
+  "$PWD/wheels/evolution_lab-0.0.3.dev82-py3-none-any.whl[service,mcp]"
 ```
 
 Use `3.11` instead of `3.12` if you need to. The `file://` form needs
@@ -213,7 +213,7 @@ Confirm the version pair:
 
 ```sh
 lab-venv/bin/python -c "import importlib.metadata as m; print(m.version('evolution-lab'), m.version('evo-skills'))"
-# 0.0.3.dev81 2.0.0b22
+# 0.0.3.dev82 2.0.0b23
 ```
 
 `lab` has no `--version` flag; the command above is the reliable check.
@@ -248,8 +248,8 @@ Run it from `work/`, beside the checkout:
 ```sh
 lab-venv/bin/python evolution/lab/examples/owner/evaluation.py \
   --python lab-venv/bin/python \
-  --lab-wheel wheels/evolution_lab-0.0.3.dev81-py3-none-any.whl \
-  --core-wheel wheels/evo_skills-2.0.0b22-py3-none-any.whl \
+  --lab-wheel wheels/evolution_lab-0.0.3.dev82-py3-none-any.whl \
+  --core-wheel wheels/evo_skills-2.0.0b23-py3-none-any.whl \
   --state-directory lab-state-example \
   --source-directory example-source \
   --port 18765
@@ -361,7 +361,7 @@ Lab continuation path. See Core b11's
 [CHANGELOG, Upgrade](https://github.com/sb-ai-lab/evolution/blob/main/CHANGELOG.md) for the frozen-Attempt exception.
 
 **Old state directories from another version pair**
-Use a fresh state directory for each version pair. Dev81/b22 uses `~/lab-state/dev81-b22` and Owner schema 14, which stores action approvals. Read, resume and clean up older runs with the wheels and state directories that produced them.
+Use a fresh state directory for each version pair. Dev82/b23 uses `~/lab-state/dev82-b23` and Owner schema 14, which stores action approvals. Read, resume and clean up older runs with the wheels and state directories that produced them.
 
 #### `lab evaluate` and `lab new-project`
 

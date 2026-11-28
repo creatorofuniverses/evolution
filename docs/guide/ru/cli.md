@@ -12,8 +12,8 @@
 оценку ассистента поиска заказов из других страниц. Выводы с пометкой «реальный»
 получены на `evolution-lab 0.0.3.dev32` с `evo-skills 0.3.0a21` и остаются
 историческими примерами породившей пары. Текущая рабочая пара —
-`evolution-lab 0.0.3.dev81` / строго `evo-skills 2.0.0b22`. Используйте новое
-состояние `~/lab-state/dev81-b22`; старые прогоны/состояние сохраняйте с
+`evolution-lab 0.0.3.dev82` / строго `evo-skills 2.0.0b23`. Используйте новое
+состояние `~/lab-state/dev82-b23`; старые прогоны/состояние сохраняйте с
 породившими wheel. Схема Owner 14 хранит подтверждения действий.
 [История релизов Lab](../../../lab/docs/RELEASES.md) перечисляет версии обеих поставок.
 Понятия за командами объясняет [Как работает Lab](concepts.md).
@@ -204,8 +204,8 @@ lab --socket /home/you/lab-run/lab.sock --json --timeout 60 status OPERATION
 ```bash
 mkdir -m 700 -p /home/you/lab-run
 lab serve --socket /home/you/lab-run/lab.sock --state /home/you/lab-run/state \
-  --execution-wheel "$(realpath ../wheels)/evolution_lab-0.0.3.dev81-py3-none-any.whl" \
-  --execution-wheel "$(realpath ../wheels)/evo_skills-2.0.0b22-py3-none-any.whl"
+  --execution-wheel "$(realpath ../wheels)/evolution_lab-0.0.3.dev82-py3-none-any.whl" \
+  --execution-wheel "$(realpath ../wheels)/evo_skills-2.0.0b23-py3-none-any.whl"
 ```
 
 Во втором терминале активируйте то же окружение, затем:

@@ -20,12 +20,12 @@ python -m pip install -e ".[tree]"
 evo --version
 ```
 
-For the documented beta checkout, the last command should print `evo 2.0.0b22`. The `[tree]` extra installs the dependencies used by tree campaigns. Installation may download dependencies. If the version differs, use the documentation for the version you checked out before continuing.
+For the documented beta checkout, the last command should print `evo 2.0.0b23`. The `[tree]` extra installs the dependencies used by tree campaigns. Installation may download dependencies. If the version differs, use the documentation for the version you checked out before continuing.
 
 If your team gives you a wheel instead, create and activate a fresh environment, then install that exact file:
 
 ```bash
-python -m pip install "/absolute/path/to/evo_skills-2.0.0b22-py3-none-any.whl[tree]"
+python -m pip install "/absolute/path/to/evo_skills-2.0.0b23-py3-none-any.whl[tree]"
 evo --version
 ```
 

@@ -242,11 +242,11 @@ executions, run records and results. The preparation store and the Owner share
 it.
 
 **Version pair.** Lab and Core are always installed as an exact pair: the
-current one is `evolution-lab 0.0.3.dev81` with exactly `evo-skills 2.0.0b22`.
+current one is `evolution-lab 0.0.3.dev82` with exactly `evo-skills 2.0.0b23`.
 The pair that produced a result is called its **producing pair**. Every state
 directory belongs to one producing pair. When you upgrade to a new pair, you
 start a new state directory; there is no migration of old Bundles or runs.
-Dev80/b22 uses `~/lab-state/dev81-b22` and Owner schema 14, which stores action approvals. Keep old runs and state directories with the wheels that produced them.
+Dev82/b23 uses `~/lab-state/dev82-b23` and Owner schema 14, which stores action approvals. Keep old runs and state directories with the wheels that produced them.
 
 ## Check and conformance: two readiness tests
 
@@ -290,8 +290,7 @@ existing callers; this guide does not cover it.
   process: it is a new start over the same campaign journal. Evaluation and
   conformance operations have no such continuation.
 - **Linux and macOS.** Linux retains its child subreaper. macOS combines a process group, a process tree polled every 0.5 s and an environment marker. On macOS, a process that leaves the group, escapes the tree between polls and hides the environment marker can survive a stop. The cleanup receipt names the mechanism; cleanup evidence uses that mechanism’s guarantee.
-- **Built from source.** dev81/b22 is released as tag `lab-v0.0.3.dev81`;
-  wheel checksums and source provenance are recorded in [RELEASES](../../lab/docs/RELEASES.md). Build Lab from its recorded source revision
+- **Built from source.** The local tag for dev82/b23 is `lab-v0.0.3.dev82`. Staged wheel checksums and source provenance are recorded in [RELEASES](../../lab/docs/RELEASES.md). Build Lab from its recorded source revision
   and use the delivered exact Core wheel ([Install](install.md)). Neither package is on PyPI.
 - **No spending limit is enforced by the Owner.** An optional budget gateway can
   cap LLM spend for the processes that route through it; see

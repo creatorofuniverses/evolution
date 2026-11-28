@@ -449,7 +449,7 @@ afterwards; start a new one for the evaluation.
 
 ## Reference material
 
-Current target protocol guidance uses Lab 0.0.3.dev81 with exact Core 2.0.0b22.
+Current target protocol guidance uses Lab 0.0.3.dev82 with exact Core 2.0.0b23.
 Core runs one turn at a time per instance: sessions on the same instance
 never run their turns concurrently. A fixed evaluation can overlap samples
 outside their turns and score them independently, but when agent turns take

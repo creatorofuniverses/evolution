@@ -33,7 +33,7 @@
 Ни один пакет пока не опубликован на PyPI. Этот checkout использует **пару версий**:
 
 ```text
-evolution-lab 0.0.3.dev81  +  evo-skills 2.0.0b22 (exact)
+evolution-lab 0.0.3.dev82  +  evo-skills 2.0.0b23 (exact)
 ```
 
 См. [пару текущего снимка](../../../lab/docs/RELEASES.md). Для старых прогонов используйте породившие их checkout и wheel. Для каждой пары создавайте новый каталог
@@ -87,7 +87,7 @@ Wheel Core, собранный из репозитория, содержит т�
 `just demo` сохраняет рабочее пространство в `.lab/demo/evaluation/`, а
 `just demo-campaign` запускает пример кампании; оба описаны в разделе [Демо](demo.md).
 Другие рецепты: `just serve` запускает [локальный сервис](cli.md) в
-`~/lab-state/<pair>` (для этой пары `~/lab-state/dev81-b22`) с заполненными
+`~/lab-state/<pair>` (для этой пары `~/lab-state/dev82-b23`) с заполненными
 аргументами `--execution-wheel`; `just panel --open` запускает для него
 [панель](panel.md); `just lab <command>` выполняет любую команду `lab` из
 `.lab/venv`; `just versions` показывает закреплённую пару, установленные версии и пути к wheel. `just` перечисляет все рецепты.
@@ -128,9 +128,9 @@ uv build --wheel -o "$PWD/wheels" evolution
 ```sh
 cd evolution/lab
 git rev-parse HEAD                   # record this source revision with the wheel
-uv build --wheel -o ../../wheels       # → evolution_lab-0.0.3.dev81-py3-none-any.whl
+uv build --wheel -o ../../wheels       # → evolution_lab-0.0.3.dev82-py3-none-any.whl
 cd ../..
-sha256sum wheels/evolution_lab-0.0.3.dev81-py3-none-any.whl
+sha256sum wheels/evolution_lab-0.0.3.dev82-py3-none-any.whl
 ```
 
 Wheel, повторно собранный из того же коммита, может иметь другой хеш архива.
@@ -147,8 +147,8 @@ Wheel Lab содержит только Python-пакет в `src/evolution_lab/
 ```sh
 uv venv -p 3.12 lab-venv
 uv pip install --compile-bytecode -p lab-venv/bin/python \
-  "evo-skills[tree] @ file://$PWD/wheels/evo_skills-2.0.0b22-py3-none-any.whl" \
-  "$PWD/wheels/evolution_lab-0.0.3.dev81-py3-none-any.whl[service,mcp]"
+  "evo-skills[tree] @ file://$PWD/wheels/evo_skills-2.0.0b23-py3-none-any.whl" \
+  "$PWD/wheels/evolution_lab-0.0.3.dev82-py3-none-any.whl[service,mcp]"
 ```
 
 При необходимости используйте `3.11` вместо `3.12`. Форма `file://` требует
@@ -210,7 +210,7 @@ lab-venv/bin/lab guides list
 
 ```sh
 lab-venv/bin/python -c "import importlib.metadata as m; print(m.version('evolution-lab'), m.version('evo-skills'))"
-# 0.0.3.dev81 2.0.0b22
+# 0.0.3.dev82 2.0.0b23
 ```
 
 У `lab` нет флага `--version`; команда выше — надёжный способ проверки.
@@ -245,8 +245,8 @@ lab-venv/bin/lab guides requirements --json
 ```sh
 lab-venv/bin/python evolution/lab/examples/owner/evaluation.py \
   --python lab-venv/bin/python \
-  --lab-wheel wheels/evolution_lab-0.0.3.dev81-py3-none-any.whl \
-  --core-wheel wheels/evo_skills-2.0.0b22-py3-none-any.whl \
+  --lab-wheel wheels/evolution_lab-0.0.3.dev82-py3-none-any.whl \
+  --core-wheel wheels/evo_skills-2.0.0b23-py3-none-any.whl \
   --state-directory lab-state-example \
   --source-directory example-source \
   --port 18765
@@ -354,7 +354,7 @@ Target не удалось запустить. Частая причина — �
 [CHANGELOG Core b11, Upgrade](https://github.com/sb-ai-lab/evolution/blob/main/CHANGELOG.md) об исключении для зафиксированной попытки.
 
 **Старые каталоги состояния другой пары**
-Для каждой пары версий используйте новый каталог состояния. Dev81/b22 использует `~/lab-state/dev81-b22` и схему Owner 14, которая хранит подтверждения действий. Читайте, продолжайте и очищайте старые прогоны с породившими их wheel и каталогами состояния.
+Для каждой пары версий используйте новый каталог состояния. Dev82/b23 использует `~/lab-state/dev82-b23` и схему Owner 14, которая хранит подтверждения действий. Читайте, продолжайте и очищайте старые прогоны с породившими их wheel и каталогами состояния.
 
 #### `lab evaluate` и `lab new-project`
 

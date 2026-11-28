@@ -263,7 +263,7 @@ per instance, and drives `open`/`turn`/`close_session`/`aclose` as described in
   its own loop, so a resource built in `build` would be bound to none of
   them.
 - **Turns are sequential per instance.** Core's instance lock, not the layer,
-  serializes the turns of one instance (exact core 2.0.0b22); two sessions on
+  serializes the turns of one instance (exact core 2.0.0b23); two sessions on
   the same instance never run turns at the same time. Campaigns can use
   `limits.max_instances` in the launch file (see [Capacity](#capacity)). Fixed
   evaluation can schedule several samples on one instance with
@@ -651,7 +651,7 @@ concern.
 
 ## Interpreter in role commands
 
-On Core `2.0.0b22`, as already on b9,
+On Core `2.0.0b23`, as already on b9,
 scorer, editor, reflector and grouping commands run by their declared absolute spawn path. A venv `bin/python` symlink keeps its
 venv packages: the #272 wrapper workaround is no longer needed. Core keeps
 this spawn path separately from the interpreter's realpath and seals both;

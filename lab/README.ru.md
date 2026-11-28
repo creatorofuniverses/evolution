@@ -8,7 +8,7 @@ Evolution. Lab готовит воспроизводимый экспериме�
 честно измеряет результат и позволяет забрать полученные изменения.
 
 ```text
-evolution-lab 0.0.3.dev81  +  evo-skills 2.0.0b22 (exact)   ·   Python ≥ 3.11.4   ·   Linux или macOS
+evolution-lab 0.0.3.dev82  +  evo-skills 2.0.0b23 (exact)   ·   Python ≥ 3.11.4   ·   Linux или macOS
 ```
 
 [Пара версий и установка](docs/RELEASES.md).

@@ -8,7 +8,7 @@ runs it on Core (`evo-skills`, the rest of this repository), measures it
 honestly and lets you take the result home.
 
 ```text
-evolution-lab 0.0.3.dev81  +  evo-skills 2.0.0b22 (exact)   ·   Python ≥ 3.11.4   ·   Linux or macOS
+evolution-lab 0.0.3.dev82  +  evo-skills 2.0.0b23 (exact)   ·   Python ≥ 3.11.4   ·   Linux or macOS
 ```
 
 [Version pair and installation](docs/RELEASES.md).

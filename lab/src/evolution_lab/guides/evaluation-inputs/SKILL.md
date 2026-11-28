@@ -45,7 +45,7 @@ Who sees what:
   case's `public` mapping, and with a `static` environment the message fields
   are that mapping too.
 - **Environment** — `public` and `private` (`private.script`,
-  `private.max_turns`). Exact Core 2.0.0b22 opens the target's session with `public`
+  `private.max_turns`). Exact Core 2.0.0b23 opens the target's session with `public`
   only, so the agent never receives `private`.
 - **World** — simulated data for the injected backends (the example's orders)
   must reach the agent: put it, or a key that selects a fixture, in `public`,
@@ -261,7 +261,7 @@ Bundle**, an all-explicit old request keeps its plan bytes/digest. Newly capture
 Bundles include the producing Lab environment and may have different digests.
 There is no cross-pair migration: old runs stay with their producing wheels/state.
 
-On exact Core b22 the instance lock serializes `turn` calls across sessions.
+On exact Core b23 the instance lock serializes `turn` calls across sessions.
 Overlapping other sample work and scoring does not guarantee a baseline speedup.
 
 ### Which split a fixed evaluation measures

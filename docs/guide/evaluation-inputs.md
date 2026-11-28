@@ -19,7 +19,7 @@ what they say. Lab cannot check these assumptions for you.
 The running example is the order-lookup assistant from
 [Connect your agent](connect-agent.md).
 
-Current input guidance uses Lab 0.0.3.dev81 with exact Core 2.0.0b22; session opening
+Current input guidance uses Lab 0.0.3.dev82 with exact Core 2.0.0b23; session opening
 continues to use the case's `public` data. Keep older inputs/runs with their
 producing environments.
 

@@ -8,10 +8,10 @@ from evolution_lab.owner import core_raw
 PYPROJECT = Path(__file__).parents[1] / "pyproject.toml"
 
 
-def test_pin_is_b22_everywhere():
+def test_pin_is_b23_everywhere():
     project = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))["project"]
-    assert project["version"] == "0.0.3.dev81"
-    assert "evo-skills==2.0.0b22" in project["dependencies"]
-    assert "evo-skills[tree]==2.0.0b22" in project["optional-dependencies"]["dev"]
-    assert core_raw.SUPPORTED_CORE == "2.0.0b22"
+    assert project["version"] == "0.0.3.dev82"
+    assert "evo-skills==2.0.0b23" in project["dependencies"]
+    assert "evo-skills[tree]==2.0.0b23" in project["optional-dependencies"]["dev"]
+    assert core_raw.SUPPORTED_CORE == "2.0.0b23"
     assert version("evo-skills") == core_raw.SUPPORTED_CORE

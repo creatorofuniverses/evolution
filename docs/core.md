@@ -8,7 +8,7 @@ Turn your agent’s failures into proposed changes to its skills and prompts. Co
 
 Core, the campaign engine, is the `evo-skills` package with the `evo` and `evo-target` commands. It owns the campaign rules, measurement, journals, comparison gates and promotion. You supply the agent behind a Target Service, the editable files, the cases and the scorer. Core preserves the selected files and the run history, and a campaign can keep the current version.
 
-Python 3.11.3+ · Beta `2.0.0b22` · [Apache 2.0](../LICENSE)
+Python 3.11.3+ · Beta `2.0.0b23` · [Apache 2.0](../LICENSE)
 
 ![Illustrative workflow: investigate an ungrounded answer, edit a skill, reject one Candidate, select another, then use the selected instructions to query data and answer the same task.](assets/readme/evolution-film.gif)
 
@@ -32,7 +32,7 @@ python -m pip install -e ".[tree]"
 evo --version
 ```
 
-Expect `evo 2.0.0b22`. The `tree` extra installs the campaign commands and the Target Service helpers. A plain PyPI install may resolve to another release. [Your first campaign](core-quickstart.md#1-install-the-beta) also covers installing a supplied wheel.
+Expect `evo 2.0.0b23`. The `tree` extra installs the campaign commands and the Target Service helpers. A plain PyPI install may resolve to another release. [Your first campaign](core-quickstart.md#1-install-the-beta) also covers installing a supplied wheel.
 
 ## Run your first campaign
 

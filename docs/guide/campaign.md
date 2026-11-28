@@ -121,10 +121,10 @@ Some steps carry two marks. **To run** is what Lab requires for the campaign
 to start at all. **For correct results** is what Lab additionally assumes so
 that the outcome means what it says.
 
-This guide follows the current pair, Lab `0.0.3.dev81` on exact
-`evo-skills==2.0.0b22` (tag `lab-v0.0.3.dev81`); it is not a pair-acceptance record.
+This guide follows the current pair, Lab `0.0.3.dev82` on exact
+`evo-skills==2.0.0b23` (tag `lab-v0.0.3.dev82`); it is not a pair-acceptance record.
 Owner schema 14 stores action approvals.
-Use a fresh private state directory such as `~/lab-state/dev81-b22`. Keep old runs with their producing wheels and state.
+Use a fresh private state directory such as `~/lab-state/dev82-b23`. Keep old runs with their producing wheels and state.
 The following earlier-pair notes are historical provenance, not acceptance
 of this pair.
 The preceding released pair before dev61 was dev60/b12, tag `v0.0.3.dev60` (2026-10-26). Earlier dev58/b10

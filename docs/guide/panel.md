@@ -66,7 +66,7 @@ in time; it is stopped) carries the child's `pid`.
 ([CLI and local service](cli.md#start-and-stop-the-service)).
 
 ```bash
-lab serve --home ~/lab-home --state ~/lab-state/dev81-b22 \
+lab serve --home ~/lab-home --state ~/lab-state/dev82-b23 \
   --execution-wheel /path/to/evolution_lab-….whl --execution-wheel /path/to/evo_skills-….whl
 ```
 

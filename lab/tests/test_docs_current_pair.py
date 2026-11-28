@@ -73,7 +73,7 @@ def test_readme_names_the_latest_release_tag():
         assert "](docs/RELEASES.md)" in text
         assert "](../docs/guide/install.md)" in text
     else:
-        assert f"Current release: tag `lab-v{lab}`" in text
+        assert f"Current source pair: tag `lab-v{lab}`" in text
     assert f"evolution-lab {lab}  +  evo-skills" in text
 
 

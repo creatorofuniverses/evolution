@@ -55,4 +55,4 @@ just demo
 - [Core Evolution](docs/core.ru.md): собственные команды, манифест и файлы запуска Core для прямого и встроенного использования.
 - [Вся документация](docs/SUMMARY.md), [участие в разработке](CONTRIBUTING.md) и [примечания к выпускам](CHANGELOG.md).
 
-Бета Core `2.0.0b22` · Lab `0.0.3.dev81` · [Лицензия](LICENSE)
+Бета Core `2.0.0b23` · Lab `0.0.3.dev82` · [Лицензия](LICENSE)

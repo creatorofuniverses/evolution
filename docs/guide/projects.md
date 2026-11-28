@@ -22,7 +22,7 @@ The page has two parts. **[Steps](#steps)** is the checklist to follow.
 home, the socket, the demo's deterministic failure and what Lab never does
 to your working copy.
 
-Use a fresh state directory for this pair, such as `~/lab-state/dev81-b22`. Owner schema 14 stores action approvals. Read, resume and clean up older operations with their producing wheels.
+Use a fresh state directory for this pair, such as `~/lab-state/dev82-b23`. Owner schema 14 stores action approvals. Read, resume and clean up older operations with their producing wheels.
 
 New dev60 operation facts bind the ordered environment declaration and the
 bytes of its declared wheels/runtime files, as well as the source inputs.
@@ -32,18 +32,18 @@ old evidence to cover new inputs.
 
 ## Before you start
 
-- Your pair is installed ([Install](install.md)): `evolution-lab 0.0.3.dev81`
-  with `evo-skills 2.0.0b22`, `lab` on your `PATH`.
+- Your pair is installed ([Install](install.md)): `evolution-lab 0.0.3.dev82`
+  with `evo-skills 2.0.0b23`, `lab` on your `PATH`.
 - Start the service with a state directory and the two execution wheels.
   Leave out `--socket`: without it the service listens on
   `<home>/service.sock` ([Reference material](#reference-material)), so
   every client command below needs no `--socket` either.
 
   ```bash
-  mkdir -m 700 -p ~/lab-state/dev81-b22
-  lab serve --state ~/lab-state/dev81-b22 \
-    --execution-wheel "$(realpath ../wheels)/evolution_lab-0.0.3.dev81-py3-none-any.whl" \
-    --execution-wheel "$(realpath ../wheels)/evo_skills-2.0.0b22-py3-none-any.whl"
+  mkdir -m 700 -p ~/lab-state/dev82-b23
+  lab serve --state ~/lab-state/dev82-b23 \
+    --execution-wheel "$(realpath ../wheels)/evolution_lab-0.0.3.dev82-py3-none-any.whl" \
+    --execution-wheel "$(realpath ../wheels)/evo_skills-2.0.0b23-py3-none-any.whl"
   ```
 
   A new pair (a new Lab or Core version) needs a new, empty state

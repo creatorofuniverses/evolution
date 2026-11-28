@@ -53,7 +53,7 @@ for `/16` (or `edit_brief/7` with that feedback).
 Keep older role programs and runs in their producing environments; do not
 upgrade an old run in place.
 
-On the development source with exact Core b22, Lab delegates corpus placement to
+On the development source with exact Core b23, Lab delegates corpus placement to
 `evolution.tree.evolve.check_corpus_placement(manifest)` without `run_root` or
 `environ`. It checks the core's declared role/grouping paths; it does not look
 up an agent CLI on `PATH`. Runtime CLI resolution/checks remain core-owned.

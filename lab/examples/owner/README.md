@@ -1,8 +1,8 @@
 # Python Owner: neutral offline flows
 
 Two current examples, both offline (no model, network or credential), for the
-version pair of this checkout, `evolution-lab==0.0.3.dev81` / exact
-`evo-skills==2.0.0b22` (`just versions` prints both). `evaluation.py` needs Lab
+version pair of this checkout, `evolution-lab==0.0.3.dev82` / exact
+`evo-skills==2.0.0b23` (`just versions` prints both). `evaluation.py` needs Lab
 `0.0.3.dev72` or later, because it builds its project with
 `evolution_lab.quickstart`.
 
@@ -39,8 +39,8 @@ this pair's wheel files; for another pair, use its versions:
 ```sh
 lab-venv/bin/python evolution-lab/examples/owner/campaign.py \
   --python lab-venv/bin/python \
-  --lab-wheel wheels/evolution_lab-0.0.3.dev81-py3-none-any.whl \
-  --core-wheel wheels/evo_skills-2.0.0b22-py3-none-any.whl \
+  --lab-wheel wheels/evolution_lab-0.0.3.dev82-py3-none-any.whl \
+  --core-wheel wheels/evo_skills-2.0.0b23-py3-none-any.whl \
   --state-directory lab-state-campaign-new \
   --source-directory campaign-source-new \
   --port 18766
@@ -73,8 +73,8 @@ Both directories must be absent, and the chosen loopback port must be free:
 ```sh
 lab-venv/bin/python evolution-lab/examples/owner/evaluation.py \
   --python lab-venv/bin/python \
-  --lab-wheel wheels/evolution_lab-0.0.3.dev81-py3-none-any.whl \
-  --core-wheel wheels/evo_skills-2.0.0b22-py3-none-any.whl \
+  --lab-wheel wheels/evolution_lab-0.0.3.dev82-py3-none-any.whl \
+  --core-wheel wheels/evo_skills-2.0.0b23-py3-none-any.whl \
   --state-directory lab-state-evaluation-new \
   --source-directory evaluation-source-new \
   --port 18765

@@ -19,10 +19,10 @@ This page explains what the service is, how to start and stop it, and walks
 through a full evaluation with the order-lookup assistant from the other
 pages. Outputs marked "real" were captured on `evolution-lab 0.0.3.dev32` with
 `evo-skills 0.3.0a21`; they remain historical producing-pair examples. The current
-working pair is `evolution-lab 0.0.3.dev81` / exact `evo-skills 2.0.0b22`.
-Use fresh state `~/lab-state/dev81-b22`; keep old runs/state with their producing
-wheels. Owner schema 14 stores action approvals. The pair is released as tag
-`lab-v0.0.3.dev81`; see `docs/RELEASES.md` for wheel checksums and source provenance.
+working pair is `evolution-lab 0.0.3.dev82` / exact `evo-skills 2.0.0b23`.
+Use fresh state `~/lab-state/dev82-b23`; keep old runs/state with their producing
+wheels. Owner schema 14 stores action approvals. The local tag for this source pair is
+`lab-v0.0.3.dev82`. See `docs/RELEASES.md` for wheel checksums and source provenance.
 For the concepts behind the commands, see [How Lab works](concepts.md).
 
 For this page, activate the environment from Install so `lab` is on your
@@ -221,8 +221,8 @@ archives (stop an earlier service before reusing its socket):
 ```bash
 mkdir -m 700 -p /home/you/lab-run
 lab serve --socket /home/you/lab-run/lab.sock --state /home/you/lab-run/state \
-  --execution-wheel "$(realpath ../wheels)/evolution_lab-0.0.3.dev81-py3-none-any.whl" \
-  --execution-wheel "$(realpath ../wheels)/evo_skills-2.0.0b22-py3-none-any.whl"
+  --execution-wheel "$(realpath ../wheels)/evolution_lab-0.0.3.dev82-py3-none-any.whl" \
+  --execution-wheel "$(realpath ../wheels)/evo_skills-2.0.0b23-py3-none-any.whl"
 ```
 
 In a second terminal, activate the same environment, then:

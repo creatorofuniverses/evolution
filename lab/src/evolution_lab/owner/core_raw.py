@@ -1,6 +1,6 @@
 """The only place Lab reads core's raw run files and private modules for new data (ADR-0019).
 
-Written for Lab ``0.0.3.dev81`` / core ``evo-skills==2.0.0b22``; on any other core it answers
+Written for Lab ``0.0.3.dev82`` / core ``evo-skills==2.0.0b23``; on any other core it answers
 ``core_raw_unsupported`` instead of guessing. Callers mark such data ``source: "core_raw"``
 or put an explicit state next to an empty value.
 """
@@ -23,7 +23,7 @@ from typing import Any
 
 from .models import ATTEMPT_ID, REFLECTION_ID
 
-SUPPORTED_CORE = "2.0.0b22"
+SUPPORTED_CORE = "2.0.0b23"
 
 
 class CoreRawUnavailable(Exception):
@@ -1057,7 +1057,7 @@ def _scoring_of(events, *, require_critical=False):
 
 
 def scorer_trace_signature(root: Path, score_request_id: str, *, measurement_id: str):
-    """Exact b22 reader inputs: this measurement's segments and this trace's files.
+    """Exact b23 reader inputs: this measurement's segments and this trace's files.
 
     Include the first absent segment, since a newly created segment can turn a
     previously unambiguous directory/pack trace into an unreadable one. The

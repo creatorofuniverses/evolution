@@ -15,8 +15,8 @@ their workspaces in `.lab/demo/`; [The demo](demo.md) explains what they print.
 | [`examples/owner/evaluation.py`](../../lab/examples/owner/evaluation.py) | Measures the project skeleton's stub agent with explicit Owner calls: Bundle → conformance → fixed evaluation → report | [Install, step 5](install.md#step-5-run-the-offline-example) |
 | [`examples/owner/campaign.py`](../../lab/examples/owner/campaign.py) | Lets Core improve an agent: Bundle → check → campaign → report → diff → export | [Run a campaign, step 1](campaign.md#step-1-run-the-offline-example-campaign) |
 
-Both are written for the current version pair, `evolution-lab 0.0.3.dev81`
-with exactly `evo-skills 2.0.0b22`. The other examples in
+Both are written for the current version pair, `evolution-lab 0.0.3.dev82`
+with exactly `evo-skills 2.0.0b23`. The other examples in
 [`examples/`](../../lab/examples/README.md) belong to older pairs and are kept for
 reading only.
 

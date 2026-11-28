@@ -19,10 +19,10 @@ nothing. The page has two parts:
 
 Everything here runs offline with the stub agent of the project skeleton: no
 model, no API key, only a loopback port. You need a working install from
-[Install](install.md): a Linux or macOS venv with `evolution-lab 0.0.3.dev81` and
-exactly `evo-skills 2.0.0b22`, plus the two wheel files you installed from
+[Install](install.md): a Linux or macOS venv with `evolution-lab 0.0.3.dev82` and
+exactly `evo-skills 2.0.0b23`, plus the two wheel files you installed from
 (Lab checks the installed packages against them, so keep them).
-Use the matching checkout (tag `lab-v0.0.3.dev81`) and wheels, with a fresh state
+Use the matching checkout (tag `lab-v0.0.3.dev82`) and wheels, with a fresh state
 directory for this version pair; wheel checksums and source provenance are in
 [RELEASES](../../lab/docs/RELEASES.md). Keep old runs with the checkout and wheels that
 produced them.
@@ -153,7 +153,7 @@ skeleton's `.gitignore` keeps it out of git):
   latest -> runs/001 the last run
 ```
 
-`<pair>` is the version pair, for example `dev81-b22`. A new Lab or Core
+`<pair>` is the version pair, for example `dev82-b23`. A new Lab or Core
 version gets a new `state-<pair>/`; the old one stays and is read with its own
 wheels. Do not edit anything under `.lab/`. To start over, delete it; the
 Bundle files are read-only, so run `chmod -R u+w .lab` first.

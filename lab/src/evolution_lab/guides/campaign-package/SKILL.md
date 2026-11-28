@@ -219,7 +219,7 @@ and repeats without variation; Lab carries its decisions (below).
   against that 0. `measured_noise` needs at least two Parent observations per causal case; without them a
   `statistical` Attempt closes `insufficient_calibration`.
 
-**Current reader and compatibility.** The development source with exact core 2.0.0b22
+**Current reader and compatibility.** The development source with exact core 2.0.0b23
 reads family 14 and family 15. `lab-campaign-view/15` carries `family: 14 | 15`. For family 14 it keeps the `/7`
 content: it omits `rounds[].cohort` and `rounds[].attempts[].alpha_total`, including null keys; `look`,
 `confidence.margin`, estimate `exact`, `final` and `final_decision` remain. Family 15 carries an `independent` block
@@ -268,7 +268,7 @@ Use a fresh private state only after the producing pair is accepted separately.
 A matching schema does not make another producing pair's state reusable. This
 guide does not create state, migrate consumers or authorize release.
 
-**Scorer content on exact Core b22.**
+**Scorer content on exact Core b23.**
 
 Lab uses core's public `ScorerTraceReader` for directory and pack traces,
 addressed by the selected measurement and scoring request. Completed journal
@@ -507,7 +507,7 @@ Both roles use one of three kinds:
   authorization headers; a declared but empty variable is refused. Optional keys include `system_prompt`,
   `reasoning_effort` and size limits.
 
-  On exact b22, `base_url` may use `http` to any host. Core's public endpoint
+  On exact b23, `base_url` may use `http` to any host. Core's public endpoint
   helpers emit a WARNING for non-loopback HTTP: the credential is sent unencrypted
   when `api_key_env` is declared, otherwise the traffic is unencrypted. Loopback
   HTTP does not get that WARNING. Every role without `api_key_env` gets the
@@ -626,7 +626,7 @@ using the manifest's `reflector.probe.request_timeout_seconds`; it neither
 continuously monitors nor stops that external process. A manifest without a
 probe needs no probe server.
 
-On exact b22, `/15` and `/16`'s default or explicit `on_unavailable: suspend`
+On exact b23, `/15` and `/16`'s default or explicit `on_unavailable: suspend`
 keep that refusal. `/16` with `on_unavailable: continue` starts even if health
 is unavailable and prints `evo tree evolve: note: reflector probe at <base_url>
 is unavailable at start; reflections continue without it`. A launched child
@@ -766,7 +766,7 @@ fixed evaluation. The campaign's indeterminate allowance is zero and evaluation
 requires full scored coverage. An execution failure gives no score for that sample;
 it is not evidence of poor quality.
 
-On exact Core b22, `max_rate < 1` can make a failure on the first questions fatal:
+On exact Core b23, `max_rate < 1` can make a failure on the first questions fatal:
 Core counts the rate from the first denominator, so the first failed try has
 rate 1 even if `max_count` is still below its limit. Optional manifest `/16`
 `campaign.indeterminate.<owner>.min_tries` provides a warm-up before the rate

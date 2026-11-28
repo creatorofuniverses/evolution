@@ -1,6 +1,6 @@
 # Evolution documentation
 
-Choose the task you want to do. These guides describe the v2 tree-evolution beta in this checkout, `2.0.0b22`. The first example needs no API key or separate agent project. Its campaign manifest is `evolution-v2-manifest/15`, the scaffold format; opt-in `/16` adds independent acceptance controls.
+Choose the task you want to do. These guides describe the v2 tree-evolution beta in this checkout, `2.0.0b23`. The first example needs no API key or separate agent project. Its campaign manifest is `evolution-v2-manifest/15`, the scaffold format; opt-in `/16` adds independent acceptance controls.
 
 ## Evolution Lab
 

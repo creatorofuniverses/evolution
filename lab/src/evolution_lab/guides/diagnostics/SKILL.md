@@ -19,7 +19,7 @@ cleanup claim.
 
 ## Current campaign reader
 
-The development source with exact core 2.0.0b22 reads family 14 and family 15.
+The development source with exact core 2.0.0b23 reads family 14 and family 15.
 The latest released pair is Lab `0.0.3.dev80` / exact core `2.0.0b21`; the schemas below describe development source, newer than that release. See `docs/RELEASES.md` for delivery history. Campaign view is
 `lab-campaign-view/15` with `family: 14 | 15`; family 14 keeps the `/7` content (no round `cohort` or attempt
 `alpha_total` keys, including null). Owner report is `lab-owner-report/15`, which includes `lab_independent`. Status/list
@@ -88,7 +88,7 @@ schema does not make another producing pair's state reusable. These instructions
 name a prerequisite; they do not create state or upgrade old runs.
 
 <a id="scorer-content-on-exact-dev55b8"></a>
-## Scorer content on exact Core b22
+## Scorer content on exact Core b23
 
 Lab uses core's public `ScorerTraceReader` for directory and pack traces,
 addressed by the selected measurement and scoring request. Completed journal
@@ -141,7 +141,7 @@ they do not gain Owner's structured fields.
 The #263/#268/#269 `rebaseline` workaround is no longer needed since b9. Old runs
 keep their producing pair; this does not introduce a Lab continuation action.
 
-On exact Core b22, reflection `input_too_large` remains the journal's exact
+On exact Core b23, reflection `input_too_large` remains the journal's exact
 `error_class` and `reason`; core's internal `unknown` classification does not
 replace those codes. The existing suspension is `reflector_failing`.
 Retrying the same oversized Bundle does not fix it. Authorization or editing
@@ -411,7 +411,7 @@ fields beside checks with independent availability.
 | `reflector_probe_port_busy` | The reflector probe port is already in use. |
 
 These are Lab failures at `before_start`, separate from Core `refusal`;
-status/list `/8` and event `/3` retain their forms. On exact b22, `/15` and
+status/list `/8` and event `/3` retain their forms. On exact b23, `/15` and
 `/16`'s default or explicit `suspend` refuse unavailable health before worker
 spend. Explicit `/16` `on_unavailable: continue` dispatches with the operator
 note and lets Core own reflection availability. Runs declaring that key must

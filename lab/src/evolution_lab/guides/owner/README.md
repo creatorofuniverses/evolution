@@ -535,7 +535,7 @@ fields beside checks with independent availability.
 | `reflector_probe_port_busy` | The reflector probe port is already in use. |
 
 These are Lab failures at `before_start`, separate from Core `refusal`;
-status/list `/8` and event `/3` retain their forms. On exact b22, `/15` and
+status/list `/8` and event `/3` retain their forms. On exact b23, `/15` and
 `/16`'s default or explicit `suspend` refuse unavailable health before worker
 spend. Explicit `/16` `on_unavailable: continue` dispatches with the operator
 note and lets Core own reflection availability. Runs declaring that key must

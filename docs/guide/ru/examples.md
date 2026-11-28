@@ -17,8 +17,8 @@
 | [`examples/owner/evaluation.py`](../../../lab/examples/owner/evaluation.py) | Измеряет агента-заглушку из шаблона через явные вызовы Owner: Bundle → conformance → фиксированная оценка → отчёт | [Установка, шаг 5](install.md#шаг-5-запустите-офлайн-пример) |
 | [`examples/owner/campaign.py`](../../../lab/examples/owner/campaign.py) | Даёт Core улучшить агента: Bundle → check → кампания → отчёт → diff → экспорт | [Запуск кампании, шаг 1](campaign.md#шаг-1-запустите-офлайн-пример-кампании) |
 
-Оба примера написаны для текущей пары версий: `evolution-lab 0.0.3.dev81` и
-строго `evo-skills 2.0.0b22`. Остальные примеры в
+Оба примера написаны для текущей пары версий: `evolution-lab 0.0.3.dev82` и
+строго `evo-skills 2.0.0b23`. Остальные примеры в
 [`examples/`](../../../lab/examples/README.md) относятся к старым парам и
 сохранены только для чтения.
 

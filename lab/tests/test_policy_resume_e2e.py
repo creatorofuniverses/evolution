@@ -129,7 +129,7 @@ def test_real_core_resume_switches_keyed_a_to_keyless_b_without_identity_change(
                 record = (await owner.execution_policy(digest)).to_payload()
                 assert {key: run_row[key] for key in ('author', 'channel', 'confirmed_at')} == {
                     key: record[key] for key in ('author', 'channel', 'confirmed_at')}
-                assert run_row['lab_version'] == '0.0.3.dev81'
+                assert run_row['lab_version'] == '0.0.3.dev82'
             rows_by_provider = {row['reported_provider']: row for row in routing['roles']['target']}
             first_row, second_row = rows_by_provider['answered-a'], rows_by_provider['answered-b']
             assert first_row['calls'] == first_row['mismatched'] == len(upstream_a.requests)

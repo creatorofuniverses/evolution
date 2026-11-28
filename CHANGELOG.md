@@ -2,9 +2,14 @@
 
 This beta snapshot preserves the supported workflows and stored-run contracts described below.
 
-## [2.0.0b22] — 2026-11-26
+## [2.0.0b23] — 2026-11-28
 
-This public snapshot includes Evolution Lab `0.0.3.dev81` with Core `2.0.0b22`. The [Lab quickstart](QUICKSTART.md) builds and installs both wheels from the checkout.
+This snapshot includes Evolution Lab `0.0.3.dev82` with Core `2.0.0b23`. The [Lab quickstart](QUICKSTART.md) builds and installs both wheels from the checkout.
+
+- The reference Target binds its local HTTP listener without reverse DNS. It can report readiness even when the platform resolver stalls on a loopback address.
+- `evo tree evolve` admits `/15` and opt-in `/16`. The `evo-target` scaffold still writes `/15`. `evo tree conformance` refuses earlier campaign manifests such as `evolution-v2-manifest/5`. Resume still requires explicit handling of `package_version_mismatch`. `evo gui`, the `[gui]` extra and `evo tree edit` remain unavailable.
+
+## [2.0.0b22] — 2026-11-26
 
 - On manifest `/16`, the chat Editor and Reflector detect repeated reads without progress even when requests alternate between sources. An intentional reread still returns the requested page. Repeats after context compaction count toward the same repair budget. [Read progress](docs/manifest-v2.md#continuing-a-read-in-16)
 - Core campaign reports distinguish opened Attempts, sealed Candidates and Attempts with committed scores. They show safe failure reasons and summarize recorded Candidate and Parent repeat variance when available.

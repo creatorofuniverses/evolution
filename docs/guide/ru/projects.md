@@ -18,7 +18,7 @@ baseline) и `evolve` (дать Core попробовать улучшить а�
 **[Справочные сведения](#справочные-сведения)** ниже объясняют Lab home, сокет,
 детерминированную ошибку демо и то, чего Lab никогда не делает с рабочей копией.
 
-Используйте новый каталог состояния, например `~/lab-state/dev81-b22`. Схема Owner 14 хранит подтверждения действий. Читайте, продолжайте и очищайте старые операции с породившими их wheel.
+Используйте новый каталог состояния, например `~/lab-state/dev82-b23`. Схема Owner 14 хранит подтверждения действий. Читайте, продолжайте и очищайте старые операции с породившими их wheel.
 
 Новые факты операций dev60 привязаны к упорядоченному объявлению окружения и
 байтам объявленных wheel и runtime-файлов, а также к исходным входам. Изменение
@@ -28,18 +28,18 @@ baseline) и `evolve` (дать Core попробовать улучшить а�
 
 ## Перед началом
 
-- Пара установлена ([Установка](install.md)): `evolution-lab 0.0.3.dev81` с
-  `evo-skills 2.0.0b22`, `lab` доступен через `PATH`.
+- Пара установлена ([Установка](install.md)): `evolution-lab 0.0.3.dev82` с
+  `evo-skills 2.0.0b23`, `lab` доступен через `PATH`.
 - Запустите сервис с каталогом состояния и двумя wheel исполнения. Не указывайте
   `--socket`: без него сервис слушает `<home>/service.sock`
   ([Справочные сведения](#справочные-сведения)), поэтому и всем командам клиента
   ниже не понадобится `--socket`.
 
   ```bash
-  mkdir -m 700 -p ~/lab-state/dev81-b22
-  lab serve --state ~/lab-state/dev81-b22 \
-    --execution-wheel "$(realpath ../wheels)/evolution_lab-0.0.3.dev81-py3-none-any.whl" \
-    --execution-wheel "$(realpath ../wheels)/evo_skills-2.0.0b22-py3-none-any.whl"
+  mkdir -m 700 -p ~/lab-state/dev82-b23
+  lab serve --state ~/lab-state/dev82-b23 \
+    --execution-wheel "$(realpath ../wheels)/evolution_lab-0.0.3.dev82-py3-none-any.whl" \
+    --execution-wheel "$(realpath ../wheels)/evo_skills-2.0.0b23-py3-none-any.whl"
   ```
 
   Новой паре (новой версии Lab или Core) нужен новый пустой каталог состояния:

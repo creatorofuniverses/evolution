@@ -91,7 +91,7 @@ incompatibility; do not use it to rank the donor skill.
 <a id="identity-addresses"></a>
 ## Addresses in the identity
 
-On exact core 2.0.0b22, the campaign identity includes the target's declared limits and
+On exact core 2.0.0b23, the campaign identity includes the target's declared limits and
 identity fields, the `base_url` of the editor and reflector roles, the
 reflector's `probe.base_url`, `sample_retries` and `max_failed_turns`. On a manifest `/15` (identity `/4`, adaptation profile `campaign_adaptation/7`) it also binds
 `reflector.max_consecutive_failures`. The top-level `grouper` is bound too. What core binds there, by kind: `fields`, its features; `command`, the command and config digests;
@@ -106,7 +106,7 @@ port. See
 [Editor and reflector](../campaign-package/SKILL.md#editor-and-reflector).
 
 For a `chat` Grouper, as for the other chat roles, `api_key_env` has been optional since
-b10 (including the current b22 pin). Absent means no authorization headers; declared but empty means refusal.
+b10 (including the current b23 pin). Absent means no authorization headers; declared but empty means refusal.
 `base_url` may use HTTP to any host; non-loopback HTTP emits a WARNING (with a
 credential declared, it warns that the credential travels unencrypted). Loopback
 HTTP has no such WARNING; a role without a declared key still gets the separate
@@ -256,7 +256,7 @@ file. A path with `{implementation}` is per implementation: pass the substituted
 ## Provider routing and probe availability
 
 Exact b13 treats all declared reflector probes as suspend at admission;
-`on_unavailable: continue` has been supported since b14 and remains supported on exact b22. Keep runs with their producing pair; b13 cannot read this declaration.
+`on_unavailable: continue` has been supported since b14 and remains supported on exact b23. Keep runs with their producing pair; b13 cannot read this declaration.
 Under a confirmed execution policy, put provider selection in the policy.
 Manifest `provider_only`, `provider_order` and explicit `allow_fallbacks` on
 routed chat roles are refused before calls as `manifest_provider_pin`.

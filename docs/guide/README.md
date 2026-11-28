@@ -23,9 +23,9 @@ corpus and a scorer, and `lab evaluate DIR` measures it (new in
 small **order-lookup assistant** with a single tool, `lookup_order`,
 illustrates the parts a real agent adds: settings, tools and failures.
 
-Current version pair: `evolution-lab 0.0.3.dev81` with exactly
-`evo-skills 2.0.0b22` (released as tag `lab-v0.0.3.dev81`; wheel checksums and
-source provenance in `docs/RELEASES.md`). Linux or macOS, Python ≥ 3.11.4, built
+Current version pair: `evolution-lab 0.0.3.dev82` with exactly
+`evo-skills 2.0.0b23`. [RELEASES](../../lab/docs/RELEASES.md) lists the local tag
+`lab-v0.0.3.dev82`, staged wheel checksums and source provenance. Linux or macOS, Python ≥ 3.11.4, built
 from source (not on PyPI yet). Other pairs: [RELEASES](../../lab/docs/RELEASES.md).
 
 On macOS, a process that leaves the group, escapes the tree between polls and hides the environment marker can survive a stop. See [Install](install.md#macos-notes) for native macOS setup.

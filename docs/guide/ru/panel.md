@@ -61,7 +61,7 @@ pip install 'evolution-lab[panel]'
 ([CLI и локальный сервис](cli.md#запуск-и-остановка-сервиса)).
 
 ```bash
-lab serve --home ~/lab-home --state ~/lab-state/dev81-b22 \
+lab serve --home ~/lab-home --state ~/lab-state/dev82-b23 \
   --execution-wheel /path/to/evolution_lab-….whl --execution-wheel /path/to/evo_skills-….whl
 ```
 

@@ -55,4 +55,4 @@ You supply the agent, editable files, cases and scorer. Evolution changes instru
 - [Evolution Core](docs/core.md): Core's own commands, manifest and run files, for direct and embedded use.
 - [Browse all documentation](docs/SUMMARY.md), [contribute](CONTRIBUTING.md) or read the [release notes](CHANGELOG.md).
 
-Core beta `2.0.0b22` · Lab `0.0.3.dev81` · [License](LICENSE)
+Core beta `2.0.0b23` · Lab `0.0.3.dev82` · [License](LICENSE)
