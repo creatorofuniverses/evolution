@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   target-start:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 10
     defaults:
       run:
@@ -51,11 +51,6 @@ jobs:
           for line in Path('/etc/hosts').read_text().splitlines():
               if line.split() and line.split()[0] in ('127.0.0.1', '::1'):
                   print('existing hosts entry:', line, flush=True)
-          lookup()
-          subprocess.run(['sudo', '-n', 'tee', '-a', '/etc/hosts'], input=(
-              '\n127.0.0.1 evolution-loopback.localhost\n::1 evolution-loopback.localhost\n'
-          ), text=True, check=True)
-          subprocess.run(['sudo', '-n', 'dscacheutil', '-flushcache'], check=True)
           lookup()
           PY
       - name: Trace startup in the failing test
