@@ -28,6 +28,36 @@ jobs:
           python -m pip install uv==0.10.11 rust-just==1.59.0
           just python=3.12 setup
           just python=3.12 _test-deps
+      - name: Check the runner loopback lookup
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          def lookup():
+              for address in ('127.0.0.1', '::1'):
+                  try:
+                      result = subprocess.run(
+                          [sys.executable, '-I', '-c',
+                           'import socket,sys;print(socket.gethostbyaddr(sys.argv[1]))', address],
+                          env={}, text=True, capture_output=True, timeout=3,
+                      )
+                  except subprocess.TimeoutExpired:
+                      print(address, 'reverse lookup timed out', flush=True)
+                  else:
+                      print(address, result.returncode, result.stdout.strip(), result.stderr.strip(), flush=True)
+
+          for line in Path('/etc/hosts').read_text().splitlines():
+              if line.split() and line.split()[0] in ('127.0.0.1', '::1'):
+                  print('existing hosts entry:', line, flush=True)
+          lookup()
+          subprocess.run(['sudo', '-n', 'tee', '-a', '/etc/hosts'], input=(
+              '\n127.0.0.1 evolution-loopback.localhost\n::1 evolution-loopback.localhost\n'
+          ), text=True, check=True)
+          subprocess.run(['sudo', '-n', 'dscacheutil', '-flushcache'], check=True)
+          lookup()
+          PY
       - name: Trace startup in the failing test
         run: |
           sw_vers
