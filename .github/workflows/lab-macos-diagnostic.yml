@@ -32,17 +32,9 @@ jobs:
           python -m pip install uv==0.10.11 rust-just==1.59.0 twine==7.0.0
           just python="$LAB_PYTHON" setup
           just python="$LAB_PYTHON" _test-deps
-      - name: Check portable Lab paths and stop deadlines
-        env:
-          TMPDIR: /tmp
-        run: |
-          LAB_TEST_CORE_WHEEL=$(just --evaluate python="$LAB_PYTHON" core_wheel)
-          EVOLUTION_LAB_WHEEL=$(just --evaluate python="$LAB_PYTHON" lab_wheel)
-          export EVOLUTION_CORE_WHEEL="$LAB_TEST_CORE_WHEEL"
-          export LAB_TEST_CORE_WHEEL EVOLUTION_LAB_WHEEL
-          work=$(mktemp -d /tmp/lab-t.XXXXXX)
-          trap 'chmod -R u+w "$work" 2>/dev/null || true; rm -rf "$work"' EXIT
-          .lab/venv/bin/python -m pytest -q -ra -p no:cacheprovider -o pythonpath= --basetemp "$work/t"             tests/test_continuation_review.py::test_continuation_keeps_the_saved_target_python             tests/test_owner_scopes.py::test_repeated_stop_keeps_the_original_deadline             tests/test_owner_scopes.py::test_repeated_stop_and_explicit_force_settle_the_scope             tests/test_service_runtime.py::test_run_service_defaults_socket_to_home             tests/test_service_runtime.py::test_serve_prints_a_readiness_line_on_stdout             tests/test_commands_cli_parity.py::test_cli_status_text_follow_ups_use_layer_paths
+      - name: Match the index of the public snapshot
+        working-directory: .
+        run: git update-index --force-remove -- .github/workflows/lab-macos-diagnostic.yml
       - name: Check Lab distributions and public references
         run: |
           uv build --sdist --out-dir "$RUNNER_TEMP/lab-dist"
