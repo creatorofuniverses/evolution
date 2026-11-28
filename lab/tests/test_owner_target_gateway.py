@@ -15,7 +15,7 @@ from platforms import linux_only
 
 from test_execution_policy import policy_payload
 from test_owner_target import make_bundle
-from ports import free_port
+from ports import LoopbackThreadingHTTPServer, free_port
 
 pytestmark = pytest.mark.slow
 
@@ -181,7 +181,7 @@ def test_gateway_child_death_stops_target_without_restart(tmp_path):
 def test_gateway_forwards_only_upstream_key_and_records_acknowledged_uses(tmp_path):
     import httpx
     import threading
-    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from http.server import BaseHTTPRequestHandler
     from evolution_lab.owner import Owner, TargetRef
     from evolution_lab.budget import BudgetLedger
     key = secrets.token_urlsafe(32)
@@ -196,7 +196,7 @@ def test_gateway_forwards_only_upstream_key_and_records_acknowledged_uses(tmp_pa
                               'usage': {'prompt_tokens': 1, 'completion_tokens': 1}}).encode()
             self.send_response(200); self.send_header('Content-Type', 'application/json')
             self.send_header('Content-Length', str(len(raw))); self.end_headers(); self.wfile.write(raw)
-    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    server = LoopbackThreadingHTTPServer(('127.0.0.1', 0), Handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
     state, bundle, _ = make_bundle(tmp_path)
     document = policy_document(tmp_path)

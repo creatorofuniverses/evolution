@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.12']
+        python: ['3.11', '3.12']
     timeout-minutes: 10
     defaults:
       run:
@@ -47,4 +47,10 @@ jobs:
           .lab/venv/bin/python tests/trace_hosted_baseline.py -xq -p no:cacheprovider \
             -o pythonpath= --basetemp "$work/t" \
             tests/test_baseline_import_main_path.py \
-            tests/test_owner_target.py::test_distinct_target_environment_without_lab_uses_producing_helper
+            tests/test_owner_target.py::test_distinct_target_environment_without_lab_uses_producing_helper \
+            tests/test_owner_reflector_probe.py::test_probe_launch_and_finalization_use_real_helper_and_target_environment \
+            tests/test_owner_reflector_probe.py::test_operator_probe_gets_one_health_and_is_never_stopped \
+            tests/test_owner_reflector_probe.py::test_resume_refuses_missing_operator_probe_without_worker_or_new_reservations \
+            tests/test_owner_target_gateway.py::test_gateway_forwards_only_upstream_key_and_records_acknowledged_uses \
+            tests/test_owner_campaign.py::test_model_grouping_key_reaches_core_and_no_lab_file \
+            tests/test_panel_browser.py

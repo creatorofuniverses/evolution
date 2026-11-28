@@ -8,6 +8,7 @@ import threading
 import pytest
 
 from panel_browser import dump_dom, find_browser
+from ports import LoopbackThreadingHTTPServer
 
 BROWSER = find_browser()
 pytestmark = pytest.mark.slow
@@ -20,7 +21,7 @@ def serve(tmp_path):
     site.mkdir()
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
     handler.log_message = lambda *args: None
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server = LoopbackThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
     def page(body: str) -> str:

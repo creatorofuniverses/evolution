@@ -14,7 +14,7 @@ from ownership_modes import ownership_mode  # noqa: F401
 from scaffold_15 import scaffold_15, scaffold_15_with_legacy_failures
 from test_owner_target import make_bundle, ready_target
 from test_owner_cleanup import finished
-from ports import free_port
+from ports import LoopbackHTTPServer, free_port
 
 pytestmark = pytest.mark.slow
 
@@ -472,7 +472,7 @@ def test_probe_finish_failure_is_not_retried_and_requires_cleanup(tmp_path, monk
 
 @pytest.mark.usefixtures('ownership_mode')
 def test_operator_probe_gets_one_health_and_is_never_stopped(tmp_path, monkeypatch):
-    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from http.server import BaseHTTPRequestHandler
     from threading import Thread
     from evolution_lab.owner import Owner, ResourceRef
     paths = []
@@ -489,7 +489,7 @@ def test_operator_probe_gets_one_health_and_is_never_stopped(tmp_path, monkeypat
             self.send_response(204)
             self.end_headers()
         def log_message(self, *args): pass
-    server = HTTPServer(('127.0.0.1', 0), Handler)
+    server = LoopbackHTTPServer(('127.0.0.1', 0), Handler)
     thread = Thread(target=server.serve_forever, kwargs={'poll_interval': .01})
     thread.start()
     try:
@@ -857,7 +857,7 @@ def test_resume_launches_new_probe_with_fresh_restart_budget(tmp_path):
 
 @pytest.mark.usefixtures('ownership_mode')
 def test_resume_refuses_missing_operator_probe_without_worker_or_new_reservations(tmp_path):
-    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from http.server import BaseHTTPRequestHandler
     from threading import Thread
     from evolution_lab.owner import Owner, ResourceRef
     from test_owner_resume import _replace_target
@@ -868,7 +868,7 @@ def test_resume_refuses_missing_operator_probe_without_worker_or_new_reservation
             self.send_response(204)
             self.end_headers()
         def log_message(self, *args): pass
-    server = HTTPServer(('127.0.0.1', 0), Handler)
+    server = LoopbackHTTPServer(('127.0.0.1', 0), Handler)
     thread = Thread(target=server.serve_forever, kwargs={'poll_interval': .01})
     thread.start()
     try:
