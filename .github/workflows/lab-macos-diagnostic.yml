@@ -32,8 +32,8 @@ jobs:
         run: |
           sw_vers
           .lab/venv/bin/python -c 'import platform, psutil; print(platform.python_version(), psutil.__version__)'
-          LAB_TEST_CORE_WHEEL=$(just python=3.12 --evaluate core_wheel)
-          EVOLUTION_LAB_WHEEL=$(just python=3.12 --evaluate lab_wheel)
+          LAB_TEST_CORE_WHEEL=$(just --evaluate python=3.12 core_wheel)
+          EVOLUTION_LAB_WHEEL=$(just --evaluate python=3.12 lab_wheel)
           export EVOLUTION_CORE_WHEEL="$LAB_TEST_CORE_WHEEL"
           export LAB_TEST_CORE_WHEEL EVOLUTION_LAB_WHEEL
           work=$(mktemp -d /tmp/lab-t.XXXXXX)
