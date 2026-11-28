@@ -21,6 +21,7 @@ import socket
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 from typing import Any, Protocol
 
 from evolution.tree.execution.wire_v2 import canonical_body
@@ -70,6 +71,12 @@ class _TargetServer(ThreadingHTTPServer):
         # the instance attribute, so it must be set before `super().__init__`.
         self.address_family = socket.AF_INET6 if ":" in address[0] else socket.AF_INET
         super().__init__(address, _Handler)
+
+    def server_bind(self) -> None:
+        # HTTPServer resolves the address with getfqdn(), which can block a
+        # local listener on reverse DNS. The bound address gives both fields.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def handle_error(self, request: Any, client_address: Any) -> None:
         """A client hanging up mid-exchange is not a fixture error.

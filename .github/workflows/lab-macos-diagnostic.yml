@@ -9,7 +9,11 @@ permissions:
 
 jobs:
   target-start:
-    runs-on: macos-15
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12']
     timeout-minutes: 10
     defaults:
       run:
@@ -18,47 +22,23 @@ jobs:
       TMPDIR: /tmp
       EVOLUTION_TEST_ALLOW_DISK: '1'
       PYTHONDONTWRITEBYTECODE: '1'
+      LAB_PYTHON: ${{ matrix.python }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python }}
       - name: Install the snapshot
         run: |
           python -m pip install uv==0.10.11 rust-just==1.59.0
-          just python=3.12 setup
-          just python=3.12 _test-deps
-      - name: Check the runner loopback lookup
-        run: |
-          python - <<'PY'
-          import subprocess
-          import sys
-          from pathlib import Path
-
-          def lookup():
-              for address in ('127.0.0.1', '::1'):
-                  try:
-                      result = subprocess.run(
-                          [sys.executable, '-I', '-c',
-                           'import socket,sys;print(socket.gethostbyaddr(sys.argv[1]))', address],
-                          env={}, text=True, capture_output=True, timeout=3,
-                      )
-                  except subprocess.TimeoutExpired:
-                      print(address, 'reverse lookup timed out', flush=True)
-                  else:
-                      print(address, result.returncode, result.stdout.strip(), result.stderr.strip(), flush=True)
-
-          for line in Path('/etc/hosts').read_text().splitlines():
-              if line.split() and line.split()[0] in ('127.0.0.1', '::1'):
-                  print('existing hosts entry:', line, flush=True)
-          lookup()
-          PY
+          just python="$LAB_PYTHON" setup
+          just python="$LAB_PYTHON" _test-deps
       - name: Trace startup in the failing test
         run: |
           sw_vers
           .lab/venv/bin/python -c 'import platform, psutil; print(platform.python_version(), psutil.__version__)'
-          LAB_TEST_CORE_WHEEL=$(just --evaluate python=3.12 core_wheel)
-          EVOLUTION_LAB_WHEEL=$(just --evaluate python=3.12 lab_wheel)
+          LAB_TEST_CORE_WHEEL=$(just --evaluate python="$LAB_PYTHON" core_wheel)
+          EVOLUTION_LAB_WHEEL=$(just --evaluate python="$LAB_PYTHON" lab_wheel)
           export EVOLUTION_CORE_WHEEL="$LAB_TEST_CORE_WHEEL"
           export LAB_TEST_CORE_WHEEL EVOLUTION_LAB_WHEEL
           work=$(mktemp -d /tmp/lab-t.XXXXXX)
