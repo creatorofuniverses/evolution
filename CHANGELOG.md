@@ -6,7 +6,8 @@ This beta snapshot preserves the supported workflows and stored-run contracts de
 
 This snapshot includes Evolution Lab `0.0.3.dev82` with Core `2.0.0b23`. The [Lab quickstart](QUICKSTART.md) builds and installs both wheels from the checkout.
 
-- The reference Target binds its local HTTP listener without reverse DNS. It can report readiness even when the platform resolver stalls on a loopback address.
+- The reference Target and reflection reader bind their local HTTP listeners without reverse DNS. It can report readiness even when the platform resolver stalls on a loopback address.
+- A campaign can stage imported baseline diagnostics when the OS temporary directory has a symlinked prefix, as on macOS.
 - `evo tree evolve` admits `/15` and opt-in `/16`. The `evo-target` scaffold still writes `/15`. `evo tree conformance` refuses earlier campaign manifests such as `evolution-v2-manifest/5`. Resume still requires explicit handling of `package_version_mismatch`. `evo gui`, the `[gui]` extra and `evo tree edit` remain unavailable.
 
 ## [2.0.0b22] — 2026-11-26

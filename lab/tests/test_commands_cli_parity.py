@@ -7,6 +7,7 @@ from __future__ import annotations
 import dataclasses
 import io
 import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -236,8 +237,10 @@ STATUS_FOLLOW_UP_STDOUT = (
 )  # captured from the dispatch before the layer
 
 
-def test_cli_status_text_follow_ups_use_layer_paths(monkeypatch):
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
+def test_cli_status_text_follow_ups_use_layer_paths(monkeypatch, platform):
     from evolution_lab import _ownership
+    monkeypatch.setattr(_ownership, "sys", SimpleNamespace(platform=platform))
     monkeypatch.delenv(_ownership.SEAM_NAME, raising=False)
     client = FakeClient([_followed_status(), FAILURE, REFUSAL, INPUTS])
     code, out, err = invoke([*S, "status", "op-1"], client)
@@ -245,7 +248,10 @@ def test_cli_status_text_follow_ups_use_layer_paths(monkeypatch):
     layer = [REGISTRY[name].build(operation="op-1")
              for name in ("operation_status", "operation_failure", "operation_refusal", "operation_inputs")]
     assert client.calls == [("GET", r.path, None, False, r.schema) for r in layer]
-    assert out == STATUS_FOLLOW_UP_STDOUT
+    expected = STATUS_FOLLOW_UP_STDOUT
+    if platform == "darwin":
+        expected = expected.replace("worker exception:", _ownership.OPERATOR_LINE + "\nworker exception:", 1)
+    assert out == expected
 
 
 SERVICE_ERROR_STDERR = '{"error":{"code":"not_found","stage":"service","message":"No such operation."}}\n'
