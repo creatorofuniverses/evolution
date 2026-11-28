@@ -128,7 +128,8 @@ def test_continuation_keeps_the_saved_target_python(tmp_path, monkeypatch, expli
     from test_owner_binding import CORE_WHEEL, _installed_lab_wheel
     import test_quickstart_campaign as helpers
     with TemporaryDirectory(prefix='wave2-target-python-') as scratch:
-        target = Path(scratch) / 'target/bin/python'
+        # Canonicalize the scratch directory while keeping the venv's interpreter path.
+        target = Path(scratch).resolve(strict=True) / 'target/bin/python'
         subprocess.run(['uv', 'venv', '--python', sys.executable, str(target.parent.parent)],
                        check=True, capture_output=True, text=True)
         subprocess.run(['uv', 'pip', 'install', '--offline', '--python', str(target),

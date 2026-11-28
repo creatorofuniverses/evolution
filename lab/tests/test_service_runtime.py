@@ -823,7 +823,7 @@ def test_run_service_defaults_socket_to_home(monkeypatch):
         from evolution_lab.service.server import run_service
         home = short / "home"
         assert run_service(socket_path=None, state_directory=short / "state", home_directory=home) == 0
-        assert seen["config"].socket_path == home / "service.sock"
+        assert seen["config"].socket_path == home.resolve() / "service.sock"
     finally:
         shutil.rmtree(short, ignore_errors=True)
 
@@ -856,7 +856,8 @@ def test_serve_prints_a_readiness_line_on_stdout():
             env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")})
         try:
             assert select.select([process.stdout], [], [], 10)[0]
-            assert process.stdout.readline().strip() == f"lab serve: listening on {home}/service.sock"
+            socket_path = home.resolve(strict=True) / "service.sock"
+            assert process.stdout.readline().strip() == f"lab serve: listening on {socket_path}"
         finally:
             process.terminate()
             try:

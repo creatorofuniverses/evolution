@@ -7,6 +7,7 @@ import signal
 import struct
 import sys
 import time
+from types import SimpleNamespace
 import uuid
 
 import pytest
@@ -295,8 +296,27 @@ def test_stalled_child_config_still_observes_stop_and_reaps(tmp_path):
     asyncio.run(run())
 
 
+def test_repeated_stop_keeps_the_original_deadline(monkeypatch):
+    from evolution_lab.owner import _helper
+
+    now = iter([10.0, 10.125])
+    monkeypatch.setattr(_helper, 'time', SimpleNamespace(monotonic=lambda: next(now)))
+    read_fd, write_fd = os.pipe()
+    try:
+        helper = _helper.ScopeHelper(0, write_fd, 0, 0, uuid.uuid4().hex, uuid.uuid4().hex, 'subreaper')
+        helper.config = {'stop_grace_seconds': .25}
+        helper.stop()
+        assert helper.stop_deadline == 10.25
+        helper.stop()
+        assert helper.stop_deadline == 10.25
+        assert helper.spawn_closed
+    finally:
+        os.close(read_fd)
+        os.close(write_fd)
+
+
 @pytest.mark.usefixtures('ownership_mode')
-def test_repeated_stop_does_not_extend_grace_and_explicit_force_is_sticky(tmp_path, ownership_mode):
+def test_repeated_stop_and_explicit_force_settle_the_scope(tmp_path):
     async def run(force):
         directory, sid, generation = scope(tmp_path)
         marker = directory / 'ready'
@@ -310,21 +330,17 @@ def test_repeated_stop_does_not_extend_grace_and_explicit_force_is_sticky(tmp_pa
             while not marker.exists() and time.monotonic() < deadline:
                 await asyncio.sleep(.01)
             assert marker.exists()
-            start = time.monotonic()
             if force:
                 await handle.force()
             else:
                 await handle.stop()
-                while handle.process.poll() is None and time.monotonic() - start < .5:
-                    await asyncio.sleep(.04)
-                    try:
-                        await handle.stop()
-                    except (ConnectionError, OSError):
-                        break
-            # The new mode performs two full sweeps; retain the same total bound.
-            assert await handle.wait(.5 if ownership_mode == 'group_tree_marker' else .1) == 0
-            assert time.monotonic() - start < .5
-            assert read_cleanup_receipt(directory, sid, generation)['forced'] is True
+                await handle.stop()
+            assert await handle.wait(5) == 0
+            receipt = read_cleanup_receipt(directory, sid, generation)
+            assert receipt['forced'] is True
+            assert receipt['process_tree_empty'] is True
+            assert receipt['child_exit_code'] == -signal.SIGKILL
+            assert sum(event['kind'] == 'force_started' for event in handle.events) == 1
         finally:
             await finish(handle)
     asyncio.run(run(False))
