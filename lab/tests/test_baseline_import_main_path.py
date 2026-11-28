@@ -73,8 +73,13 @@ def test_fixed_evaluation_packs_scorer_traces(evaluated_project):
         assert trace.request is not None and trace.stdout is not None
 
 
-def test_lab_main_path_16(evaluated_project):
+def test_lab_main_path_16(evaluated_project, tmp_path, monkeypatch):
     project, _ = evaluated_project
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    alias = tmp_path / "scratch-link"
+    alias.symlink_to(scratch, target_is_directory=True)
+    monkeypatch.setenv("TMPDIR", str(alias))
     result = _campaign(project)
     assert result.exit_code in (0, 1), result.summary
     run = _run_directory(result.summary, "campaign")

@@ -17,10 +17,24 @@ import os
 import random
 import re
 import socket
+from http.server import HTTPServer
+from socketserver import TCPServer, ThreadingMixIn
 
 BASE = 20000
 BLOCK = 500
 EPHEMERAL_FLOOR = 32768
+
+
+class LoopbackHTTPServer(HTTPServer):
+    """Bind a numeric test endpoint without a reverse DNS lookup."""
+
+    def server_bind(self) -> None:
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
+class LoopbackThreadingHTTPServer(ThreadingMixIn, LoopbackHTTPServer):
+    daemon_threads = True
 
 
 class PortAllocator:

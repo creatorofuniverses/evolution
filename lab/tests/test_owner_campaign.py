@@ -15,6 +15,7 @@ import uuid
 
 import pytest
 
+from ports import LoopbackThreadingHTTPServer
 from test_owner_target import make_bundle
 from scaffold_15 import scaffold_15_with_legacy_failures
 
@@ -1088,7 +1089,7 @@ class _GroupingUpstream:
             def log_message(self, *args):
                 pass
 
-        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.server = LoopbackThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.port = self.server.server_address[1]
         self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": .01})
         self.thread.start()

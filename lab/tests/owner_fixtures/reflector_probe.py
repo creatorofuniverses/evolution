@@ -8,6 +8,7 @@ import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from socketserver import TCPServer
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--port', type=int, required=True)
@@ -36,6 +37,11 @@ class Handler(BaseHTTPRequestHandler):
 
 class Server(HTTPServer):
     allow_reuse_address = True
+
+    def server_bind(self):
+        # The standalone probe binds only a numeric loopback address.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 server = Server(('127.0.0.1', args.port), Handler)
 server.timeout = .05

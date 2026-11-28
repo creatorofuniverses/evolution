@@ -134,6 +134,7 @@ os.set_inheritable(config_fd, False)
 os.set_inheritable(ready_fd, False)
 import hashlib, importlib.util, json, signal, struct, sys, threading, uuid
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from socketserver import TCPServer
 from urllib.parse import urlsplit
 def read_exact(size):
  data = b''
@@ -161,8 +162,12 @@ class Handler(BaseHTTPRequestHandler):
   self.end_headers()
   self.wfile.write(payload)
  def log_message(self,*args): pass
+class Server(HTTPServer):
+ def server_bind(self):
+  TCPServer.server_bind(self)
+  self.server_name,self.server_port=self.server_address[:2]
 endpoint=urlsplit(config['base_url'])
-server=HTTPServer((endpoint.hostname,endpoint.port),Handler)
+server=Server((endpoint.hostname,endpoint.port),Handler)
 thread=threading.Thread(target=server.serve_forever,kwargs={'poll_interval':.01})
 thread.start()
 stopped=threading.Event()
